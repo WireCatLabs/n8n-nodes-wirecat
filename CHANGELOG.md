@@ -3,7 +3,7 @@
 Notable changes to `@wirecat/n8n-nodes-wirecat`, one section per version, newest first. Versions follow
 [semantic versioning](https://semver.org/); before `1.0.0` a minor release may change the node's parameters.
 
-## Unreleased
+## 0.1.0 — 29.11.2026
 
 ### Added
 
