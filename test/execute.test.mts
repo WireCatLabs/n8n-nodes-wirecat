@@ -107,7 +107,7 @@ describe("WireCatMemo.execute", () => {
     expect(pipeline.stages.map((one) => one.external_id)).toEqual(["new", "call"])
   })
 
-  it("links a company it cannot see among memo's newest 500 instead of sending it", async () => {
+  it("links a company it cannot see among wcat's newest 500 instead of sending it", async () => {
     const memo = fakeMemo()
     await node.execute.call(
       executeContext(memo, [
@@ -133,7 +133,7 @@ describe("WireCatMemo.execute", () => {
     })
   })
 
-  it("answers not_found for a delete of a record memo never had", async () => {
+  it("answers not_found for a delete of a record wcat never had", async () => {
     const memo = fakeMemo()
     const [out] = await node.execute.call(
       executeContext(memo, [{ resource: "deal", operation: "delete", account: "n8n:test", id: "D-9" }]),
@@ -141,7 +141,7 @@ describe("WireCatMemo.execute", () => {
     expect(out[0].json).toEqual({ status: "not_found", type: "deal", external_id: "D-9", account: "n8n:test" })
   })
 
-  it("opens a new session when memo dropped the old one, and repeats the call once", async () => {
+  it("opens a new session when wcat dropped the old one, and repeats the call once", async () => {
     const memo = fakeMemo()
     const context = executeContext(memo, [lead, { ...lead, id: "web-18" }])
     const original = memo.handle
@@ -155,7 +155,7 @@ describe("WireCatMemo.execute", () => {
     expect(memo.sessions()).toBe(2)
   })
 
-  it("stops on a refusal with memo's reason, as an operation error on that item", async () => {
+  it("stops on a refusal with wcat's reason, as an operation error on that item", async () => {
     const memo = fakeMemo()
     const bad = { ...lead, stage: "won" }
     await expect(node.execute.call(executeContext(memo, [lead, bad]))).rejects.toThrow(
@@ -166,7 +166,7 @@ describe("WireCatMemo.execute", () => {
     )
     await expect(node.execute.call(executeContext(memo, [lead, bad]))).rejects.toBeInstanceOf(NodeOperationError)
     const read = { resource: "memory", operation: "read", command: "records delete", arguments: "{}" }
-    await expect(node.execute.call(executeContext(memo, [read]))).rejects.toThrow(/writes: call it with memo_write/)
+    await expect(node.execute.call(executeContext(memo, [read]))).rejects.toThrow(/writes: call it with wcat_write/)
     const amount = { ...lead, resource: "deal", additionalFields: { amount: "1,500", currency: "EUR" } }
     await expect(node.execute.call(executeContext(memo, [amount]))).rejects.toThrow(/send a number/)
   })
@@ -184,7 +184,7 @@ describe("WireCatMemo.execute", () => {
       executeContext(memo, [{ resource: "memory", operation: "search", query: "Anna" }]),
     )
     expect(out.map((one) => one.json)).toEqual([{ ref: "lead:1" }, { ref: "lead:2" }])
-    expect(memo.calls[0]).toMatchObject({ tool: "memo_read", command: "search all" })
+    expect(memo.calls[0]).toMatchObject({ tool: "wcat_read", command: "search all" })
   })
 
   it("passes a failed request on as an API error", async () => {

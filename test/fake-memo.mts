@@ -9,8 +9,8 @@ interface Kept {
 type Records = Array<{ type: string; external_id: string; operation: string; fields?: object; relations?: unknown[] }>
 
 /**
- * memo's MCP over HTTP as the node sees it: a session, then tool calls. Records are kept per account and replaced
- * whole on import, as memo does; `dropSession()` makes the next call answer 404, as memo does for a pushed-out one.
+ * wcat's MCP over HTTP as the node sees it: a session, then tool calls. Records are kept per account and replaced
+ * whole on import, as wcat does; `dropSession()` makes the next call answer 404, as wcat does for a pushed-out one.
  */
 export const fakeMemo = () => {
   const store = new Map<string, Kept>()
@@ -56,7 +56,7 @@ export const fakeMemo = () => {
   }
 
   const tool = (name: string, args: IDataObject): IDataObject => {
-    if (name === "memo_tools_search") return { items: [{ command: "leads list", writes: false }] }
+    if (name === "wcat_tools_search") return { items: [{ command: "leads list", writes: false }] }
     const command = String(args.command)
     const given = (args.arguments ?? {}) as IDataObject
     if (command === "records list") {
@@ -76,7 +76,7 @@ export const fakeMemo = () => {
     if (command === "records delete")
       return {
         isError: true,
-        error: { code: "validation_error", message: '"records delete" writes: call it with memo_write' },
+        error: { code: "validation_error", message: '"records delete" writes: call it with wcat_write' },
       }
     return { items: [] }
   }

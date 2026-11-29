@@ -36,7 +36,7 @@ const deal = {
   company: "Example Clinic",
 }
 
-/** One envelope for each thing the node builds, as memo receives it. */
+/** One envelope for each thing the node builds, as wcat receives it. */
 export const builtEnvelopes: Record<string, Envelope> = {
   lead: envelopeOf("n8n:test", "t-lead", dealRecords("lead", lead)),
   deal: envelopeOf("n8n:test", "t-deal", dealRecords("deal", deal, { organization: false })),

@@ -16,7 +16,7 @@ import {
 const validate = new Ajv2020({ strict: false }).compile(schema)
 
 describe("the envelopes the node builds", () => {
-  it.each(Object.entries(builtEnvelopes))("match memo's records envelope schema: %s", (_name, envelope) => {
+  it.each(Object.entries(builtEnvelopes))("match wcat's records envelope schema: %s", (_name, envelope) => {
     expect(validate(envelope), JSON.stringify(validate.errors)).toBe(true)
   })
 
@@ -73,7 +73,7 @@ describe("the envelopes the node builds", () => {
   })
 })
 
-describe("what the node refuses before calling memo", () => {
+describe("what the node refuses before calling wcat", () => {
   const base = {
     id: "D-1",
     title: "A deal",
@@ -132,7 +132,7 @@ describe("amounts", () => {
   )
 })
 
-describe("what memo already keeps", () => {
+describe("what wcat already keeps", () => {
   const lead = {
     id: "L-1",
     title: "Call back",
@@ -155,7 +155,7 @@ describe("what memo already keeps", () => {
     },
   }
 
-  it("sends neither the stored pipeline nor a company memo keeps, and the contact in the lead's own record", () => {
+  it("sends neither the stored pipeline nor a company wcat keeps, and the contact in the lead's own record", () => {
     const records = dealRecords("lead", lead, { pipeline, organization: true })
     expect(records.map((one) => `${one.type}:${one.external_id}`)).toEqual(["person:lead:L-1", "lead:L-1"])
     expect(records[1].relations).toEqual([
@@ -164,7 +164,7 @@ describe("what memo already keeps", () => {
     ])
   })
 
-  it("sends a company memo does not keep, and only links one it could not check", () => {
+  it("sends a company wcat does not keep, and only links one it could not check", () => {
     expect(dealRecords("lead", lead, { pipeline, organization: false })[0]).toMatchObject({
       type: "organization",
       external_id: "example clinic",
@@ -173,7 +173,7 @@ describe("what memo already keeps", () => {
     expect(dealRecords("lead", lead, { pipeline }).map((one) => one.type)).toEqual(["person", "lead"])
   })
 
-  it("sends the pipeline when the user gives stages, even if memo has one", () => {
+  it("sends the pipeline when the user gives stages, even if wcat has one", () => {
     const records = dealRecords(
       "lead",
       { ...lead, stage: "new", stages: [{ id: "new", name: "New", outcome: "open" }] },
