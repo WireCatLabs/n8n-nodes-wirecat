@@ -50,7 +50,7 @@ describe("McpSession", () => {
     expect(memo.sent[2].body?.params).toEqual({ name: "wcat_write", arguments: { command: "records import" } })
   })
 
-  it("reports memo's refusal of a tool as a result, and a protocol error as McpError", async () => {
+  it("reports wcat's refusal of a tool as a result, and a protocol error as McpError", async () => {
     const refused = fakeMemo((id) =>
       sse({ jsonrpc: "2.0", id, result: { isError: true, content: [{ type: "text", text: "permission_error" }] } }),
     )
@@ -78,7 +78,7 @@ describe("McpSession", () => {
   })
 })
 
-describe("a session memo dropped", () => {
+describe("a session wcat dropped", () => {
   it("is opened again once and the call repeated; a second 404 is an error", async () => {
     const memo = fakeMemo((id) => sse({ jsonrpc: "2.0", id, result: { structuredContent: { ok: true } } }))
     let gone = 1

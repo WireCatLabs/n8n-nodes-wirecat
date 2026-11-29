@@ -9,8 +9,8 @@ interface Kept {
 type Records = Array<{ type: string; external_id: string; operation: string; fields?: object; relations?: unknown[] }>
 
 /**
- * memo's MCP over HTTP as the node sees it: a session, then tool calls. Records are kept per account and replaced
- * whole on import, as memo does; `dropSession()` makes the next call answer 404, as memo does for a pushed-out one.
+ * wcat's MCP over HTTP as the node sees it: a session, then tool calls. Records are kept per account and replaced
+ * whole on import, as wcat does; `dropSession()` makes the next call answer 404, as wcat does for a pushed-out one.
  */
 export const fakeMemo = () => {
   const store = new Map<string, Kept>()

@@ -124,8 +124,8 @@ curl -X POST https://n8n.example.com/webhook/wirecat-lead \
 
 ## Compatibility
 
-Tested with n8n 2.9.4 and `@wirecat/cli-memo` 0.149.0, before memo became wcat. The credential needs an n8n with
-OAuth dynamic client registration, which n8n's own MCP credential uses too.
+Tested with n8n 2.9.4. CI checks every envelope the node builds with `wcat records check` of `@wirecat/wirecat`
+1.0.0. The credential needs an n8n with OAuth dynamic client registration, which n8n's own MCP credential uses too.
 
 ## Remove test data
 
